@@ -49,6 +49,25 @@ public class NfeUpdateEntity extends PanacheEntityBase {
         u.persist();
     }
 
+    /** Registra a captura de um documento DFe (onda 3): estado DOC_CAPTURADO, ref = id do documento. */
+    public static void registrarCaptura(NfeDfeDocumentoEntity doc) {
+        NfeUpdateEntity u = new NfeUpdateEntity();
+        u.emissaoId = doc.id;
+        u.sourceKey = "dfe:" + doc.cnpj + ":" + doc.nsu;
+        u.estado = "DOC_CAPTURADO";
+        u.chaveAcesso = doc.chaveAcesso;
+        u.persist();
+    }
+
+    /** Captura de NFS-e (onda 6): estado NFSE_CAPTURADA, ref = id do documento. */
+    public static void registrarCapturaNfse(NfseDocumentoEntity doc) {
+        NfeUpdateEntity u = new NfeUpdateEntity();
+        u.emissaoId = doc.id;
+        u.sourceKey = "nfse:" + doc.cnpjTomador + ":" + doc.municipio + ":" + doc.identificador;
+        u.estado = "NFSE_CAPTURADA";
+        u.persist();
+    }
+
     public static List<NfeUpdateEntity> aposCursor(long cursor, int limite) {
         return find("id > ?1 order by id", cursor).page(0, limite).list();
     }
